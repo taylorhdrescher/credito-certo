@@ -1,0 +1,27 @@
+# Segredos e configuração local: nunca vão para o GitHub.
+.env
+.env.*
+!.env.example
+
+# Dados locais: o banco SQLite de desenvolvimento.
+data/
+*.db
+*.db-shm
+*.db-wal
+
+# Rust
+target/
+
+# Next.js / Node
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# Editores e sistema
+.vs/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,161 @@
+@import "tailwindcss";
+
+/*
+ * Identidade do Crédito Certo: a mesa do contador.
+ * Papel de nota fiscal (o fundo), tinta verde-escura (o texto), verde de
+ * crédito para o que entra no caixa, vermelho de carimbo para o que travou
+ * e âmbar para o alerta. Números em mono, como na DANFE.
+ */
+@theme inline {
+  --color-papel: #f3efe4;
+  --color-papel-2: #e9e3d3;
+  --color-papel-3: #ddd5c1;
+  --color-cartao: #fffcf5;
+  --color-tinta: #14211b;
+  --color-tinta-2: #46534c;
+  --color-tinta-3: #7f877f;
+  --color-linha: rgb(20 33 27 / 0.1);
+  --color-linha-forte: rgb(20 33 27 / 0.2);
+
+  --color-credito: #11795a;
+  --color-credito-2: #1fa77c;
+  --color-credito-suave: rgb(17 121 90 / 0.1);
+  --color-trava: #c63d2b;
+  --color-trava-2: #e2604c;
+  --color-trava-suave: rgb(198 61 43 / 0.1);
+  --color-alerta: #b0741a;
+  --color-alerta-suave: rgb(176 116 26 / 0.12);
+  --color-azul: #2a56c2;
+  --color-azul-suave: rgb(42 86 194 / 0.1);
+  --color-noite: #0f1914;
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-bricolage);
+
+  --animate-pulsar: pulsar 1.8s ease-in-out infinite;
+  --animate-varrer: varrer 3.2s cubic-bezier(0.6, 0, 0.4, 1) infinite;
+}
+
+@keyframes pulsar {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* A linha do leitor que passa pela nota. */
+@keyframes varrer {
+  0% {
+    transform: translateY(-10%);
+    opacity: 0;
+  }
+  10%,
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(1100%);
+    opacity: 0;
+  }
+}
+
+html {
+  color-scheme: light;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background: var(--color-papel);
+  color: var(--color-tinta);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+::selection {
+  background: var(--color-credito);
+  color: var(--color-cartao);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-azul);
+  outline-offset: 2px;
+}
+
+.num {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum", "zero";
+}
+
+/* Fibra de papel, bem de leve, atrás de tudo. */
+.fibra {
+  background-image:
+    radial-gradient(90% 50% at 15% -10%, rgb(17 121 90 / 0.07), transparent 60%),
+    radial-gradient(70% 40% at 100% 0%, rgb(198 61 43 / 0.045), transparent 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.08 0 0 0 0 0.13 0 0 0 0 0.1 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: no-repeat, no-repeat, repeat;
+}
+
+/* Pauta de livro-caixa. */
+.pauta {
+  background-image: repeating-linear-gradient(180deg, transparent 0 31px, var(--color-linha) 31px 32px);
+}
+
+/* Borda serrilhada de cupom: a nota "destacada" do bloco. */
+.serrilha {
+  --dente: 7px;
+  mask:
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / calc(var(--dente) * 2) var(--dente) repeat-x,
+    linear-gradient(#000 0 0) top / 100% calc(100% - var(--dente) + 0.5px) no-repeat;
+}
+
+/* Carimbo de borracha: tinta falhada nas bordas. */
+.carimbo {
+  border: 2px solid currentColor;
+  border-radius: 6px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 700;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cfilter id='r'%3E%3CfeTurbulence baseFrequency='.55' numOctaves='3'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='1 1 1 0 1 1 1 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23r)'/%3E%3C/svg%3E");
+}
+
+/* Hachura: crédito travado. */
+.hachura {
+  background-image: repeating-linear-gradient(-45deg, rgb(198 61 43 / 0.16) 0 5px, transparent 5px 10px);
+}
+
+.rolagem-fina {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-papel-3) transparent;
+}
+
+input[type="range"] {
+  accent-color: var(--color-credito);
+}
+
+@media print {
+  .nao-imprime {
+    display: none !important;
+  }
+  body {
+    background: white;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Linha de item travado: a mesma hachura, bem mais clara. */
+.hachura-leve {
+  background-image: repeating-linear-gradient(-45deg, rgb(198 61 43 / 0.06) 0 5px, transparent 5px 10px);
+}

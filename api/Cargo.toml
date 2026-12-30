@@ -1,0 +1,52 @@
+# Workspace do Crédito Certo: três crates (pacotes) que formam um monólito modular.
+#
+#   dominio   regras puras (dinheiro, alíquotas, verificação das notas, crédito,
+#             pendências, comparador, simulador). Não sabe o que é HTTP nem banco.
+#   nfe       lê e escreve o XML da NF-e e entrega o modelo do domínio.
+#   servidor  API HTTP (Axum), banco (SQLx), sessão, demonstração.
+#
+# A seta só vai num sentido: servidor -> nfe -> dominio. O domínio não depende
+# de ninguém, por isso dá para testar cada regra sem subir nada.
+[workspace]
+resolver = "3"
+members = ["crates/dominio", "crates/nfe", "crates/servidor"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+rust-version = "1.90"
+
+[workspace.dependencies]
+dominio = { path = "crates/dominio" }
+nfe = { path = "crates/nfe" }
+
+rust_decimal = { version = "1.43", features = ["serde-with-str"] }
+rust_decimal_macros = "1.40"
+chrono = { version = "0.4", default-features = false, features = ["std", "clock", "serde"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+quick-xml = "0.43"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+dbg_macro = "warn"
+todo = "warn"
+
+# Menos informação de depuração = pasta target bem menor (o disco agradece).
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false
+
+# Argon2 (hash de senha) é lento de propósito; sem otimização fica lento demais
+# nos testes. Só ele e o Blake2 que ele usa são compilados otimizados.
+[profile.dev.package.argon2]
+opt-level = 3
+
+[profile.dev.package.blake2]
+opt-level = 3

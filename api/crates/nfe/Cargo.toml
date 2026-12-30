@@ -1,0 +1,20 @@
+[package]
+name = "nfe"
+description = "Leitura e escrita do XML da NF-e (com o grupo IBSCBS da reforma tributária)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+dominio.workspace = true
+quick-xml.workspace = true
+rust_decimal.workspace = true
+chrono.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+rust_decimal_macros.workspace = true
+
+[lints]
+workspace = true

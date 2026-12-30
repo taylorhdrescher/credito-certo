@@ -1,0 +1,19 @@
+[package]
+name = "dominio"
+description = "Regras puras do Crédito Certo: dinheiro, alíquotas com vigência, verificação de NF-e, crédito de CBS/IBS"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+rust_decimal.workspace = true
+chrono.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+rust_decimal_macros.workspace = true
+
+[lints]
+workspace = true
